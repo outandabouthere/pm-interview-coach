@@ -76,7 +76,7 @@ getFeedbackBtn.addEventListener('click', async () => {
 
   const BACKEND_URL = window.location.hostname === 'localhost'
     ? 'http://localhost:3000'
-    : 'https://YOUR-RENDER-APP-NAME.onrender.com';
+    : 'https://pm-interview-coach.onrender.com';
 
   try {
     const response = await fetch(`${BACKEND_URL}/feedback`, {
