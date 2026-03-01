@@ -1,4 +1,3 @@
-
 const questionElement = document.getElementById('question');
 const typeSelect = document.getElementById('type');
 const levelSelect = document.getElementById('level');
@@ -75,8 +74,12 @@ getFeedbackBtn.addEventListener('click', async () => {
   feedbackDiv.innerHTML = '<em>⏳ Analysing your answer, please wait...</em>';
   getFeedbackBtn.disabled = true;
 
+  const BACKEND_URL = window.location.hostname === 'localhost'
+    ? 'http://localhost:3000'
+    : 'https://YOUR-RENDER-APP-NAME.onrender.com';
+
   try {
-    const response = await fetch('http://localhost:3000/feedback', {
+    const response = await fetch(`${BACKEND_URL}/feedback`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
